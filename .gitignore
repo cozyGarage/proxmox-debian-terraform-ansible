@@ -28,3 +28,6 @@ secrets/
 *.swp
 .idea/
 .vscode/
+
+# Local validation virtualenv
+.venv-validate/

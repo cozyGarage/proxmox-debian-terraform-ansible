@@ -2,4 +2,4 @@
 ufw_default_incoming: deny
 ufw_default_outgoing: allow
 ufw_ssh_port: 22
-admin_cidr: "192.168.1.0/24"
+ufw_admin_cidr: "192.168.1.0/24"

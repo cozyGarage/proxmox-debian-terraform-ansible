@@ -50,7 +50,7 @@ The provider combines user, token ID, and secret into `api_token = "user@realm!t
 | Role | Hardening action |
 |------|------------------|
 | `ssh_hardening` | `PermitRootLogin no`, password auth off, pubkey only, idle timeout |
-| `ufw` | Default deny incoming, allow SSH from `admin_cidr` |
+| `ufw` | Default deny incoming, allow SSH from `ufw_admin_cidr` |
 | `fail2ban` | `sshd` jail with systemd backend |
 
 Playbook entry point: `ansible/playbooks/harden-debian.yml`.

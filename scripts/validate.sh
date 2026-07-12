@@ -4,20 +4,30 @@ set -euo pipefail
 cd ~/Projects/proxmox-debian-terraform-ansible
 export PATH="$HOME/.local/bin:$PATH"
 
+extract_zip() {
+  python3 -c "import zipfile; zipfile.ZipFile('$1').extractall('$2')"
+}
+
 if ! command -v terraform >/dev/null 2>&1; then
   TF_VER=1.9.8
   curl -fsSL "https://releases.hashicorp.com/terraform/${TF_VER}/terraform_${TF_VER}_linux_amd64.zip" -o /tmp/terraform.zip
-  python3 -c "import zipfile; zipfile.ZipFile('/tmp/terraform.zip').extractall('/tmp')"
+  extract_zip /tmp/terraform.zip /tmp
   mkdir -p ~/.local/bin
   mv /tmp/terraform ~/.local/bin/terraform
+  chmod +x ~/.local/bin/terraform
 fi
 
 if ! command -v tflint >/dev/null 2>&1; then
-  curl -fsSL https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash -s -- -b ~/.local/bin
+  TFLINT_VER=0.54.0
+  curl -fsSL "https://github.com/terraform-linters/tflint/releases/download/v${TFLINT_VER}/tflint_linux_amd64.zip" -o /tmp/tflint.zip
+  extract_zip /tmp/tflint.zip /tmp
+  mv /tmp/tflint ~/.local/bin/tflint
+  chmod +x ~/.local/bin/tflint
 fi
 
 if ! command -v ansible-lint >/dev/null 2>&1; then
-  python3 -m pip install --user ansible ansible-lint
+  python3 -m pip install --user --break-system-packages ansible ansible-lint 2>/dev/null \
+    || python3 -m pip install --user ansible ansible-lint
 fi
 
 echo "=== terraform fmt -check ==="

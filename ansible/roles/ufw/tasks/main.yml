@@ -19,7 +19,7 @@
     rule: allow
     port: "{{ ufw_ssh_port }}"
     proto: tcp
-    from_ip: "{{ admin_cidr }}"
+    from_ip: "{{ ufw_admin_cidr }}"
     comment: "Admin SSH"
 
 - name: Enable UFW

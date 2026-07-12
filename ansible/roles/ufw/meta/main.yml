@@ -1,5 +1,6 @@
 ---
 galaxy_info:
+  author: cozyGarage
   role_name: ufw
   description: UFW default deny with SSH allowed from an admin CIDR.
   license: MIT

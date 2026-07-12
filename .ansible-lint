@@ -1,10 +1,7 @@
 ---
+project_dir: ansible
 profile: production
 exclude_paths:
   - .github/
   - .cache/
-write_list:
-  - ansible/playbooks/harden-debian.yml
-  - ansible/roles/ssh_hardening/
-  - ansible/roles/ufw/
-  - ansible/roles/fail2ban/
+  - scripts/

@@ -1,5 +1,6 @@
 ---
 galaxy_info:
+  author: cozyGarage
   role_name: ssh_hardening
   description: Disable root SSH and enforce key-only authentication on Debian.
   license: MIT

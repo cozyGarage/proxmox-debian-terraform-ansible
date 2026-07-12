@@ -12,15 +12,15 @@
     create: false
     backrefs: false
   loop:
-    - { regexp: '^#?PermitRootLogin', line: "PermitRootLogin {{ ssh_permit_root_login }}" }
-    - { regexp: '^#?PasswordAuthentication', line: "PasswordAuthentication {{ ssh_password_authentication }}" }
-    - { regexp: '^#?PubkeyAuthentication', line: "PubkeyAuthentication {{ ssh_pubkey_authentication }}" }
-    - { regexp: '^#?ChallengeResponseAuthentication', line: "ChallengeResponseAuthentication {{ ssh_challenge_response_authentication }}" }
-    - { regexp: '^#?UsePAM', line: "UsePAM {{ ssh_use_pam }}" }
-    - { regexp: '^#?MaxAuthTries', line: "MaxAuthTries {{ ssh_max_auth_tries }}" }
-    - { regexp: '^#?ClientAliveInterval', line: "ClientAliveInterval {{ ssh_client_alive_interval }}" }
-    - { regexp: '^#?ClientAliveCountMax', line: "ClientAliveCountMax {{ ssh_client_alive_count_max }}" }
-    - { regexp: '^#?Port', line: "Port {{ ssh_port }}" }
+    - { regexp: '^#?PermitRootLogin', line: "PermitRootLogin {{ ssh_hardening_permit_root_login }}" }
+    - { regexp: '^#?PasswordAuthentication', line: "PasswordAuthentication {{ ssh_hardening_password_authentication }}" }
+    - { regexp: '^#?PubkeyAuthentication', line: "PubkeyAuthentication {{ ssh_hardening_pubkey_authentication }}" }
+    - { regexp: '^#?ChallengeResponseAuthentication', line: "ChallengeResponseAuthentication {{ ssh_hardening_challenge_response_authentication }}" }
+    - { regexp: '^#?UsePAM', line: "UsePAM {{ ssh_hardening_use_pam }}" }
+    - { regexp: '^#?MaxAuthTries', line: "MaxAuthTries {{ ssh_hardening_max_auth_tries }}" }
+    - { regexp: '^#?ClientAliveInterval', line: "ClientAliveInterval {{ ssh_hardening_client_alive_interval }}" }
+    - { regexp: '^#?ClientAliveCountMax', line: "ClientAliveCountMax {{ ssh_hardening_client_alive_count_max }}" }
+    - { regexp: '^#?Port', line: "Port {{ ssh_hardening_port }}" }
   notify: Restart ssh
 
 - name: Validate sshd configuration

@@ -89,13 +89,13 @@ variable "ipv4_gateway" {
 module "debian_vm" {
   source = "../../modules/debian-vm"
 
-  vm_name          = var.vm_name
-  node_name        = var.node_name
-  template_vm_id   = var.template_vm_id
-  ssh_public_key   = var.ssh_public_key
-  cloud_init_user  = var.cloud_init_user
-  ipv4_address     = var.ipv4_address
-  ipv4_gateway     = var.ipv4_gateway
+  vm_name         = var.vm_name
+  node_name       = var.node_name
+  template_vm_id  = var.template_vm_id
+  ssh_public_key  = var.ssh_public_key
+  cloud_init_user = var.cloud_init_user
+  ipv4_address    = var.ipv4_address
+  ipv4_gateway    = var.ipv4_gateway
 }
 
 output "vm_id" {

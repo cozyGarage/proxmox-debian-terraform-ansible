@@ -83,7 +83,7 @@ Note the `ansible_host` output once the guest agent reports an IP.
 cd ../../../ansible
 ansible-galaxy collection install -r requirements.yml
 cp inventory/example.ini inventory/lab.ini
-# Set ansible_host and admin_cidr in lab.ini
+# Set ansible_host and ufw_admin_cidr in lab.ini
 
 ansible-playbook -i inventory/lab.ini playbooks/harden-debian.yml --check --diff
 ansible-playbook -i inventory/lab.ini playbooks/harden-debian.yml

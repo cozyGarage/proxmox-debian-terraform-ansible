@@ -80,7 +80,7 @@ cd ../../../ansible
 cp inventory/example.ini inventory/production.ini
 ```
 
-Set `ansible_host` to the Terraform `ansible_host` output and `admin_cidr` to your admin network.
+Set `ansible_host` to the Terraform `ansible_host` output and `ufw_admin_cidr` to your admin network.
 
 ## 5. Dry-run hardening (required)
 
@@ -133,7 +133,7 @@ terraform destroy
 | Clone fails | Template VM ID, node name, storage free space |
 | No IP in output | Guest agent enabled; wait or set static `ipv4_address` |
 | Ansible unreachable | Security groups / Proxmox firewall / correct `ansible_host` |
-| UFW locks you out | Console access via Proxmox; widen `admin_cidr` before apply |
+| UFW locks you out | Console access via Proxmox; widen `ufw_admin_cidr` before apply |
 
 ## Production notes
 

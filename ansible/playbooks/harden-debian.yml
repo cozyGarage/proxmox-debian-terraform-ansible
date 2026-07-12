@@ -3,9 +3,6 @@
   hosts: debian
   gather_facts: true
 
-  vars:
-    ssh_port: 22
-
   pre_tasks:
     - name: Ensure apt cache is updated
       ansible.builtin.apt:
@@ -23,5 +20,5 @@
         msg:
           - "Root SSH login disabled"
           - "Password authentication disabled"
-          - "UFW default deny with SSH allowed from {{ admin_cidr }}"
+          - "UFW default deny with SSH allowed from {{ ufw_admin_cidr }}"
           - "fail2ban jail active for sshd"

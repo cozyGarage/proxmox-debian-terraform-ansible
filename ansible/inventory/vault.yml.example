@@ -1,0 +1,16 @@
+# Store encrypted secrets outside git. Example workflow:
+#
+#   ansible-vault create ansible/inventory/group_vars/debian/vault.yml
+#
+# Example plaintext structure (encrypt before use):
+#
+#   vault_pm_token_secret: "real-secret-here"
+#
+# Reference in group_vars with:
+#   pm_token_secret: "{{ vault_pm_token_secret }}"
+#
+# Run playbooks with:
+#   ansible-playbook ... --ask-vault-pass
+#   # or --vault-password-file ~/.ansible-vault-pass (never commit)
+
+vault_example: "replace-and-encrypt-with-ansible-vault"

@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars and fill in lab values. Never commit terraform.tfvars.
+#
+# Required Proxmox API environment (also supported via TF_VAR_* or env vars below):
+#   PM_API_URL       Proxmox API URL
+#   PM_USER          Proxmox user (e.g. terraform@pam)
+#   PM_TOKEN_ID      API token name
+#   PM_TOKEN_SECRET  API token secret value
+
+pm_api_url      = "https://pve.lab.example:8006/api2/json"
+pm_user         = "terraform@pam"
+pm_token_id     = "automation"
+pm_token_secret = "00000000-0000-0000-0000-000000000000"
+
+# Set true only for homelab clusters with self-signed TLS.
+pm_insecure_tls = false
+
+node_name      = "pve1"
+template_vm_id = 9000
+vm_name        = "debian12-hardened"
+
+cloud_init_user = "debian"
+ssh_public_key  = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyReplaceMe user@workstation"
+
+# Optional static addressing; omit both for DHCP.
+# ipv4_address = "192.168.1.50/24"
+# ipv4_gateway = "192.168.1.1"

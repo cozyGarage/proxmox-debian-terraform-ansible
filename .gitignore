@@ -1,0 +1,30 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ansible
+*.retry
+.vault_pass
+vault.yml
+!vault.yml.example
+
+# Secrets and local overrides
+.env
+*.pem
+id_rsa*
+secrets/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

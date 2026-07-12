@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  role_name: ssh_hardening
+  description: Disable root SSH and enforce key-only authentication on Debian.
+  license: MIT
+  min_ansible_version: "2.15"
+dependencies: []

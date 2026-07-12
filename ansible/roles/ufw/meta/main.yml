@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  role_name: ufw
+  description: UFW default deny with SSH allowed from an admin CIDR.
+  license: MIT
+  min_ansible_version: "2.15"
+dependencies: []

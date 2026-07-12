@@ -1,0 +1,27 @@
+---
+- name: Harden freshly provisioned Debian 12 host
+  hosts: debian
+  gather_facts: true
+
+  vars:
+    ssh_port: 22
+
+  pre_tasks:
+    - name: Ensure apt cache is updated
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+  roles:
+    - role: ssh_hardening
+    - role: ufw
+    - role: fail2ban
+
+  post_tasks:
+    - name: Show hardening summary
+      ansible.builtin.debug:
+        msg:
+          - "Root SSH login disabled"
+          - "Password authentication disabled"
+          - "UFW default deny with SSH allowed from {{ admin_cidr }}"
+          - "fail2ban jail active for sshd"

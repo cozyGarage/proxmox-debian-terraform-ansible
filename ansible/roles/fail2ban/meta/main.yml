@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  role_name: fail2ban
+  description: fail2ban sshd jail for brute-force protection.
+  license: MIT
+  min_ansible_version: "2.15"
+dependencies: []
